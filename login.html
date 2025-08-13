@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Accessible Login - KnowledgeGaining</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- High-contrast palette based on your given colors -->
+  <style>
+    :root {
+  --primary:   #C7D1D3; /* Light desaturated gray-blue (was dark charcoal) */
+  --accent:    #A2C4C4; /* Lightened teal-green for softer accents */
+  --background:#2C3435; /* Dark version (from original #77878B but deeper) */
+  --contrast:  #2C3435 ; /* Near-black for text contrast */
+  --font-large: 1.15rem;
+  --shadow:    0 10px 28px rgba(200, 210, 212, 0.25); /* lighter shadow */
+}
+
+   
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: linear-gradient(135deg, var(--background) 0%, var(--primary) 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', 'Noto Sans Tamil', Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.6s;
+    }
+    .login-container {
+      background: var(--contrast);
+      border-radius: 2rem;
+      box-shadow: var(--shadow);
+      padding: 2.5rem 2rem 2rem;
+      width: 340px;
+      animation: popin 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes popin {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .login-header {
+      text-align: center;
+      margin-bottom: 1.7rem;
+      color: var(--primary);
+    }
+    .login-header h2 {
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+      letter-spacing: 1px;
+    }
+    .login-header .tamil {
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    label {
+      font-size: var(--font-large);
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+    input[type="email"],
+    input[type="password"] {
+      font-size: 1rem;
+      padding: 0.75rem;
+      border-radius: 0.7rem;
+      border: 2px solid var(--accent);
+      background: #f4f6f6;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    button[type="submit"] {
+      font-size: 1.1rem;
+      background: var(--accent);
+      color: var(--contrast);
+      border: none;
+      border-radius: 0.7rem;
+      padding: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(48,82,82,0.2);
+      transition: background 0.3s, color 0.3s, transform 0.12s;
+    }
+    button[type="submit"]:hover,
+    button[type="submit"]:focus {
+      background: var(--primary);
+      color: var(--contrast);
+      transform: scale(1.04);
+      outline: 2px solid var(--accent);
+    }
+    .extra-links {
+      margin-top: 1.1rem;
+      text-align: center;
+    }
+    .extra-links a {
+      color: var(--accent);
+      font-size: 0.97rem;
+      text-decoration: none;
+      margin: 0 0.4rem;
+      transition: text-decoration 0.2s, color 0.2s;
+    }
+    .extra-links a:hover,
+    .extra-links a:focus {
+      text-decoration: underline;
+      color: var(--primary);
+    }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    @media (max-width: 420px) {
+      .login-container { width: 96vw; padding: 1.3rem 0.3rem; }
+      .login-header h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="login-container" aria-label="Login Form">
+      <div class="login-header">
+        <h2>Welcome To Learn</h2>
+        <div class="tamil">Fill Out The Details!</div>
+      </div>
+      <form aria-describedby="form-note">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email"
+          autocomplete="username" required
+          aria-required="true" aria-label="Email address">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password"
+          autocomplete="current-password"
+          required aria-required="true" aria-label="Password">
+
+        <button type="submit" aria-label="Log In">Log In</button>
+      </form>
+      <div id="form-note" class="extra-links">
+        <a href="#" tabindex="0" aria-label="Forgot Password">Forgot password?</a>
+        <span>|</span>
+        <a href="#" tabindex="0" aria-label="Sign Up for New Account">Sign Up</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

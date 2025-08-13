@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>About Us - Accessible Knowledge Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+  :root {
+    --primary: #373E40;     /* Charcoal gray for headings and backgrounds */
+    --accent: #305252;      /* Teal green for highlights and buttons */
+    --background: #77878B;  /* Light gray-blue background */
+    --contrast: #ffffff;    /* White for text on dark areas */
+    --font-large: 1.1rem;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Tamil', Arial, sans-serif;
+    background: var(--background);
+    color: var(--primary);
+    line-height: 1.6;
+  }
+
+  header {
+    background: var(--primary);
+    padding: 1rem;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  nav a {
+    color: var(--contrast);
+    text-decoration: none;
+    font-size: var(--font-large);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+  }
+
+  nav a.active {
+    background: var(--accent);
+    color: var(--contrast);
+    cursor: default;
+  }
+
+  nav a:hover,
+  nav a:focus {
+    background: var(--accent);
+    color: var(--contrast);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  main {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1rem 2rem;
+    background: var(--contrast);
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(55, 62, 64, 0.3);
+    color: var(--primary);
+  }
+
+  h1 {
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  h2 {
+    color: var(--accent);
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .team {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .team-member {
+    background: var(--background);
+    padding: 1rem 1.5rem;
+    border-radius: 0.8rem;
+    box-shadow: 0 3px 8px rgba(48, 82, 82, 0.25);
+    max-width: 220px;
+    text-align: center;
+  }
+
+  .team-member h3 {
+    margin-bottom: 0.3rem;
+    color: var(--primary);
+  }
+
+  .team-member p {
+    font-size: 1rem;
+    color: #405050;
+  }
+
+  footer {
+    background: var(--primary);
+    color: var(--contrast);
+    text-align: center;
+    padding: 1rem;
+    margin-top: 3rem;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 600px) {
+    nav {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .team {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+</head>
+<body>
+<header role="banner">
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="visually-impaired.html">Visually Impaired</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="ai-chat.html">AI Chat</a>
+    <a href="#" class="active" aria-current="page">About Us</a>
+  </nav>
+</header>
+
+<main role="main">
+  <h1>About Us</h1>
+  <p>
+    Welcome to the Accessible Knowledge Platform—a place where education is truly inclusive. Founded as part of Servathon 2025, our mission is to break barriers for learners who are visually or hearing impaired by providing adaptive, multimodal educational content. We believe knowledge should be accessible to all, regardless of ability.
+  </p>
+  <p>
+    Our platform integrates cutting-edge AI and assistive technologies such as text-to-speech, sign language videos, adjustable font sizes, and speech-to-text navigation. We partner with educators, NGOs, and inclusive institutions to continuously improve and expand our offerings.
+  </p>
+
+  <section aria-labelledby="team-heading">
+    <h2 id="team-heading">Meet the Team</h2>
+    <div class="team">
+      <div class="team-member" role="group" aria-label="Rajaram - Project Founder">
+        <h3>Rajaram</h3>
+        <p>Founder & Project Lead<br>Visionary behind the platform’s accessibility-first design.</p>
+      </div>
+      <div class="team-member" role="group" aria-label="Nidhin - Lead Developer">
+        <h3>Nidhin</h3>
+        <p>Lead Developer<br>Expert in accessible web development and AI integration.</p>
+      </div>
+      <div class="team-member" role="group" aria-label="Prathiksha - UX Specialist">
+        <h3>Prathiksha</h3>
+        <p>UX Specialist<br>Focused on creating inclusive interfaces for diverse learners.</p>
+      </div>
+      <div class="team-member" role="group" aria-label="Praveen - Content Strategist">
+        <h3>Praveen</h3>
+        <p>Content Strategist<br>Ensures clear, engaging, and inclusive educational materials.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="our-mission-heading">
+    <h2 id="our-mission-heading">Our Commitment</h2>
+    <p>
+      We are dedicated to continuously evolving our platform by leveraging community feedback, latest assistive technologies, and AI capabilities. Our goal is to empower differently-abled learners worldwide to access knowledge independently and confidently.
+    </p>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  &copy; 2025 Accessible Knowledge Project | Created for Servathon by Rajaram S, Nidhin G, Prathiksha S, Praveen
+</footer>
+</body>
+</html>

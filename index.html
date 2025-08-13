@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Accessible Knowledge Platform - Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    :root {
+        --primary: #373E40;     /* Charcoal gray for headings/button hover */
+        --accent: #305252;      /* Teal-green for highlights/buttons/borders */
+        --background: #77878B;  /* Light gray-blue page background */
+        --contrast: #ffffff;    /* White for text on dark background */
+        --font-large: 1.1rem;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', 'Noto Sans Tamil', Arial, sans-serif;
+        background: var(--background);
+        color: var(--primary);
+    }
+    header {
+        background: var(--primary);
+        padding: 1rem;
+    }
+    nav {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+    }
+    nav a {
+        color: var(--contrast);
+        text-decoration: none;
+        font-size: var(--font-large);
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+    /* Active (Home) link */
+    nav a.active {
+        background: var(--accent);
+        color: var(--contrast);
+        cursor: default;
+    }
+    nav a:hover,
+    nav a:focus {
+        background: var(--accent);
+        color: var(--contrast);
+        box-shadow: 0 0 8px var(--accent); /* Teal glow */
+    }
+    main {
+        padding: 2rem;
+        text-align: center;
+        max-width: 900px;
+        margin: auto;
+    }
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+    }
+    .intro {
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 0 auto 2rem;
+        line-height: 1.6;
+    }
+    /* Extra section to show features */
+    .features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+    .feature-card {
+        background: var(--contrast);
+        border-radius: 0.8rem;
+        padding: 1.5rem;
+        box-shadow: 0 4px 10px rgba(55, 62, 64, 0.2);
+        max-width: 260px;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(48, 82, 82, 0.4); /* Teal-tinted shadow */
+    }
+    .feature-card h2 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: var(--primary);
+    }
+    .feature-card p {
+        font-size: 1rem;
+        color: #2b3132; /* Dark gray text for readability */
+    }
+    footer {
+        background: var(--primary);
+        color: var(--contrast);
+        text-align: center;
+        padding: 1rem;
+        margin-top: 3rem;
+        font-size: 0.95rem;
+    }
+    /* Responsive */
+    @media (max-width: 600px) {
+        nav {
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .features {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+</style>
+</head>
+<body>
+<header role="banner">
+    <nav role="navigation" aria-label="Main navigation">
+        <a href="#" class="active" aria-current="page">Home</a>
+        <a href="visually-impaired.html">Visually Impaired</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="ai-chat.html">AI Chat</a>
+        <a href="about.html">About Us</a>
+    </nav>
+</header>
+
+<main role="main">
+    <h1>Welcome to the Accessible Knowledge Platform 🌐</h1>
+    <p class="intro">
+        Our platform ensures learning without barriers — providing educational content in audio, visual, 
+        sign language, and text formats so that visually and hearing-impaired learners can access knowledge equally.  
+        Join our community, explore adaptive tools, track your progress on the leaderboard, and connect with our AI learning assistant.
+    </p>
+
+    <div class="features">
+        <div class="feature-card">
+            <h2>🔊 For Visually Impaired</h2>
+            <p>Text-to-Speech features, screen-reader friendly design, and adjustable font sizes to enhance learning.</p>
+        </div>
+        <div class="feature-card">
+            <h2>📊 Leaderboard</h2>
+            <p>Compete with other learners in quizzes and activities, and see your name climb the rankings.</p>
+        </div>
+        <div class="feature-card">
+            <h2>🤖 AI Chat</h2>
+            <p>Interactive AI tutor that answers your questions in text, voice, and sign language formats.</p>
+        </div>
+        <div class="feature-card">
+            <h2>ℹ About Us</h2>
+            <p>Learn about our mission, team, and how we're building inclusive education for everyone.</p>
+        </div>
+    </div>
+</main>
+
+<footer role="contentinfo">
+    &copy; 2025 Accessible Knowledge Project | Created for Servathon by Rajaram S, Nidhin G, Prathiksha S, Praveen M
+</footer>
+</body>
+</html>
